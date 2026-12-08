@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>Catlight Christmas</title>
+  <link rel="stylesheet" href="./src/player/studio.css">
+</head>
+<body>
+  <main id="studio">
+    <header class="masthead">
+      <div class="identity">
+        <span class="mark" aria-hidden="true">✳</span>
+        <div><p class="medium">HOẠT CẢNH ASCII</p><h1>Catlight <em>Christmas</em></h1></div>
+      </div>
+      <nav aria-label="Chế độ hiển thị">
+        <button id="cinema" title="Cinematic Mode (C)">Cinematic <span aria-hidden="true">↗</span></button>
+        <button id="developer" aria-expanded="false" aria-controls="inspector" title="Developer Mode (D)">Developer</button>
+      </nav>
+    </header>
+
+    <div class="workbench">
+      <section id="screen" aria-label="Trình phát Catlight Christmas">
+        <div class="stage">
+          <canvas id="art" aria-label="Mèo trắng đeo nơ đỏ và dây đèn nhiều màu, bên cây thông và cửa sổ đêm tuyết."></canvas>
+          <p id="error" role="alert" hidden></p>
+        </div>
+        <div class="transport">
+          <button id="play" class="primary" aria-label="Tạm dừng" title="Phát hoặc tạm dừng (Space)">Ⅱ</button>
+          <button id="replay" class="symbol" aria-label="Phát lại" title="Phát lại (R)">↺</button>
+          <button id="sound" class="symbol" type="button" aria-label="Âm thanh" aria-pressed="false" title="Bật hoặc tắt âm thanh (M)">♪</button>
+          <label class="sr" for="seek">Vị trí phát</label>
+          <input id="seek" type="range" min="0" step="0.01" value="0">
+          <output id="clock" for="seek"></output>
+          <button id="fullscreen" class="symbol" aria-label="Toàn màn hình" title="Toàn màn hình (F)">⛶</button>
+          <button id="export-menu" aria-haspopup="dialog">Xuất video <span aria-hidden="true">↓</span></button>
+        </div>
+      </section>
+
+      <aside id="inspector" hidden aria-label="Thông số Developer Mode">
+        <h2>Developer Mode</h2>
+        <dl class="telemetry">
+          <div><dt>FPS</dt><dd id="fps">—</dd></div>
+          <div><dt>Khung hình</dt><dd id="frame-time">—</dd></div>
+          <div><dt>Glyph</dt><dd id="glyphs">—</dd></div>
+          <div><dt>Hạt <span title="Ước lượng theo mật độ các trường hạt">≈</span></dt><dd id="particles">—</dd></div>
+        </dl>
+        <p id="resolution" class="mono"></p>
+        <div class="settings">
+          <label for="speed">Tốc độ
+            <select id="speed"><option value=".5">0,5×</option><option value="1">1×</option><option value="1.5" selected>1,5×</option><option value="2">2×</option></select>
+          </label>
+          <label for="density">Mật độ ký tự <output id="density-value">168</output></label>
+          <input id="density" type="range" min="100" max="236" step="2" value="168">
+          <label for="bloom">Bloom <output id="bloom-value">68%</output></label>
+          <input id="bloom" type="range" min="0" max="1.5" step=".01" value=".68">
+        </div>
+        <fieldset>
+          <legend>Các lớp cảnh</legend>
+          <label><input type="checkbox" data-layer="snow" checked> Tuyết</label>
+          <label><input type="checkbox" data-layer="window" checked> Cửa sổ</label>
+          <label><input type="checkbox" data-layer="tree" checked> Cây thông</label>
+          <label><input type="checkbox" data-layer="gifts" checked> Hộp quà</label>
+          <label><input type="checkbox" data-layer="lights" checked> Dây đèn</label>
+          <label><input type="checkbox" data-layer="dust" checked> Hạt sáng</label>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form id="export-form" method="dialog">
+      <h2 id="export-title">Xuất video</h2>
+      <label for="format">Khung hình</label>
+      <select id="format">
+        <option value="vertical">Dọc · 1080 × 1920</option>
+        <option value="horizontal">Ngang · 1920 × 1080</option>
+      </select>
+      <p class="export-note">Ghi toàn bộ vòng lặp. Giữ tab ở tiền cảnh trong khi xuất.</p>
+      <progress id="export-progress" max="1" value="0" aria-label="Tiến độ xuất" hidden></progress>
+      <p id="export-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-export" type="button">Đóng</button>
+        <button id="start-export" class="primary" type="submit">Tải video</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./src/player/studio.js"></script>
+</body>
+</html>
